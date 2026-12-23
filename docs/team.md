@@ -1,49 +1,85 @@
-# 团队成员与项目模块规划（M9）
+# 团队成员与四块可选分工方案（M9）
 
-> **说明**：已完成全组 4 名成员的模块与扩展项分工定稿（总计 M1–M9 共 60 分 + 9 项 X 扩展 45 分池 / 封顶 40 分），每人均对应明确的代码目录、单元测试与答辩讲解模块。
-
----
-
-## 一、小组成员分工明细
-
-| 序号 | 姓名 | 角色定位 | 负责基础模块 | 负责扩展项 | 分值合计 | 核心负责路径与验收要点 |
-| :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| 1 | **刘槟志** | 组长（架构与质量统筹） | **M1**（10）、**M8**（5）、**M9**（5） | **X5**（5）、**X22**（5） | 30 | `docs/`、`src/rps/common/{run_context,logging_utils,timing,paths,errors,registry}.py`、`src/rps/quality_gate.py`、`tests/architecture/`、GitHub 里程碑管理（`SharkLeon`） |
-| 2 | **朱博文** | 组员（数据流水线工程） | **M4**（10） | **X1**（5）、**X10**（5）、**X11**（5） | 25 | `src/rps/data/` 7 个职责子包、`group_prefix` 零泄漏分组划分、`issues.csv` 与快照指纹、`tests/unit/test_data_pipeline.py` |
-| 3 | **黄家浩** | 组员（配置与模型训练） | **M3**（5）、**M5**（10） | **X4**（5）、**X6**（5） | 25 | `configs/`、`src/rps/common/{yaml_io,schema}.py`、`src/rps/models/`、`src/rps/train/`、`tests/unit/test_{config_strict,models_and_io}.py` |
-| 4 | **李卓奇** | 组员（入口、评估与 Web） | **M2**（5）、**M6**（5）、**M7**（5） | **X2**（5）、**X21**（5） | 25 | `src/rps/cli/`、`src/rps/model_io/`、`src/rps/evaluate/`、`src/rps/infer/`、`src/rps/web/`、`reports/rps/`、`tests/unit/test_{e2e_smoke,web_api}.py` |
+> **说明**：**朱博文为本组组长**，刘槟志、黄家浩、李卓奇为组员（GitHub 仓库托管在刘槟志账号 `SharkLeon/rps-classifier` 下）。
+> 为方便组内按各自擅长方向自由认领，现将全部 **9 个基础模块（M1–M9，共 60 分）** 与 **9 个选定扩展项（X1/X2/X4/X5/X6/X10/X11/X21/X22，共 45 分池 / 封顶计 40 分）** 拆分为职责边界清晰的 **A / B / C / D 四块**，待 4 位同学认领确认后再回填姓名。
 
 ---
 
-## 二、项目整体基础模块清单（M1–M9，共 60 分）
+## 一、小组成员名单（组长：朱博文）
 
-| 模块 | 名称 | 负责人 | 分值 | 当前状态 |
-| :--- | :--- | :--- | :---: | :--- |
-| **M1** | 问题定义与架构设计 | 刘槟志 | 10 | 已完成（`docs/design.md`、`docs/architecture.md`、`docs/adr/`） |
-| **M2** | 仓库骨架与分层 | 李卓奇 | 5 | 已完成（`pyproject.toml`、`uv.lock`、`src/rps/cli/`） |
-| **M3** | 配置与校验 | 黄家浩 | 5 | 已完成（`yaml_io.py`、`schema.py` 与严格校验单测） |
-| **M4** | 数据流水线 | 朱博文 | 10 | 已完成（`src/rps/data/` 全量体检、切分与快照指纹） |
-| **M5** | 模型清单与训练 | 黄家浩 | 10 | 已完成（SimpleCNN / ResNet18 / MobileNetV2 真实 GPU 训练） |
-| **M6** | 模型包与评估 | 李卓奇 | 5 | 已完成（`model_io/bundle.py`、`evaluate/` 与 `reports/rps/`） |
-| **M7** | 推理入口 | 李卓奇 | 5 | 已完成（`infer/predictor.py` 与 `predictions.csv`） |
-| **M8** | 测试与质量门 | 刘槟志 | 5 | 已完成（`rps-gate` 23 passed + 5 次破坏实验） |
-| **M9** | 团队协作 | 刘槟志 | 5 | 已完成（5 阶段 Git 提交、里程碑标签与团队分工定稿） |
+| 序号 | 姓名 | 角色 | 认领方向块 | 备注 |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **朱博文** | **组长** | 待选（A / B / C / D 四选一） | 统筹项目进度与答辩串场 |
+| 2 | **刘槟志** | 组员 | 待选（A / B / C / D 四选一） | 仓库托管账号：`SharkLeon` |
+| 3 | **黄家浩** | 组员 | 待选（A / B / C / D 四选一） | — |
+| 4 | **李卓奇** | 组员 | 待选（A / B / C / D 四选一） | — |
 
 ---
 
-## 三、项目选定扩展项清单（纯工程路线，45 分池 / 封顶计 40 分）
+## 二、四块可选认领清单（合计 60 基础分 + 45 扩展池）
 
-| 编号 | 名称 | 负责人 | 计划档位 | 目标分值 | 核心验收要点 |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **X1** | 数据侧按职责分层 | 朱博文 | 第一档 | 5 | `src/rps/data/` 拆分为 7 个职责子包，只通过公开接口互调 |
-| **X2** | 训练、评估、推理解耦 | 李卓奇 | 第一档 | 5 | 抽离 `rps.model_io`，`evaluate`/`infer` 不导入 `train`，统一读图与 RGBA→RGB |
-| **X4** | 每个数据集一份配置 | 黄家浩 | 第一档 | 5 | `configs/datasets/rps/` 独立放置 `dataset.yaml` 与 `exclude.yaml`，带格式版本号 |
-| **X5** | 运行记录、日志与计时统一 | 刘槟志 | 第一档 | 5 | 统一 `runs/<阶段>/<数据集>/<时间>-<模型>/`、`run.yaml` 与单一计时工具 |
-| **X6** | 训练配置系统 | 黄家浩 | 第一档 | 5 | 训练参数写进 `configs/train/*.yaml`，读取即校验，命令行可覆盖；支持增强配置开关 |
-| **X10** | 分组划分与近似重复 | 朱博文 | 第一档 | 5 | 内置按手模前缀分组划分（`group_prefix`）与组泄漏检查，配套 ADR-0002 |
-| **X11** | 问题样本进产物 | 朱博文 | 第一档 | 5 | 输出全量 `issues.csv` 与按检查项分类的检查汇总，附建议处理方式 |
-| **X21** | 推理服务与简单网页 | 李卓奇 | 第一档 | 5 | FastAPI 提供单张/对比/批量/健康检查接口 + 动态交互网页 + `TestClient` 测试 |
-| **X22** | 架构测试 | 刘槟志 | 第一档 | 5 | `tests/architecture/` 自动检查依赖方向、禁止库代码 `print` 与手写计时，并做变红实验 |
+### 模块块 A：架构设计、质量门禁与工程协作（合计 30 分）
+- **基础模块（20 分）**：
+  - **M1 · 问题定义与架构设计（10 分）**：问题定义、数据集风险与基线分析、四层向下依赖架构图、3 条 ADR（含“哪里没抽象”）。
+  - **M8 · 测试与质量门（5 分）**：`rps-gate` 一键门禁（`ruff check` + `ruff format --check` + 23 项 `pytest`）与 5 次破坏实验。
+  - **M9 · 团队协作（5 分）**：成员分工规范、`CONTRIBUTING.md`、5 阶段 Git 提交与里程碑标签（`step-design` ~ `final`）。
+- **扩展项（10 分）**：
+  - **X5 · 运行记录、日志与计时统一（5 分）**：统一输出目录 `runs/<阶段>/<数据集>/<时间>-<模型>/`、`run.yaml`、中文日志与 `common/timing.py`。
+  - **X22 · 自动化架构测试（5 分）**：`tests/architecture/test_layering.py` 4 条 AST 规则自动拦截跨层依赖、散落 `print()` 与手写计时，并完成变红实验（抓出假绿 Bug）。
+- **对应文件**：`docs/{design,architecture,team,self-assessment}.md`、`docs/adr/`、`CONTRIBUTING.md`、`src/rps/common/{run_context,logging_utils,timing,paths,errors,registry}.py`、`src/rps/quality_gate.py`、`tests/architecture/test_layering.py`。
+
+### 模块块 B：数据流水线、防泄漏切分与样本质检（合计 25 分）
+- **基础模块（10 分）**：
+  - **M4 · 数据流水线（10 分）**：全量扫描 2,520 张图片、数据集体检汇总、`samples.csv` / `split.csv` / `snapshot.json`（SHA-256 指纹锁定）生成。
+- **扩展项（15 分）**：
+  - **X1 · 数据侧按职责分层（5 分）**：`src/rps/data/` 细分为 7 个职责子包（`config/`、`layouts/`、`checks/`、`splits/`、`stats/`、`snapshot/`、`pipeline/`），仅通过公开接口互调。
+  - **X10 · 分组划分与近似重复（5 分）**：识别 21 组连续手模序列，实现 `group_prefix`（`rsplit('-', 1)[0]`）分组划分，验证跨切分组/路径/MD5 零泄漏（配套 ADR-0002）。
+  - **X11 · 问题样本进产物（5 分）**：检查只报告不删原图，输出全量 `issues.csv` 与 `checks_report.json` 并附处理建议，剔除统一走 `exclude.yaml`。
+- **对应文件**：`src/rps/data/` 全部 7 个子包、`docs/adr/0002-prefix-group-split-and-rgba-policy.md`、`tests/unit/test_data_pipeline.py`。
+
+### 模块块 C：配置校验体系与三模型训练实验（合计 25 分）
+- **基础模块（15 分）**：
+  - **M3 · 配置与校验（5 分）**：严格 YAML 读取与 Schema 校验（拦截未知键并给出拼写建议、拦截重复键、拦截 YAML 1.1 `yes/no` 隐式布尔与布尔充当整数、拦截切分比例和≠1）。
+  - **M5 · 模型清单与训练（10 分）**：统一注册 `SimpleCNN`、`ResNet18`、`MobileNetV2` 三个经典模型并完成 CUDA GPU 训练（`curves.png`、早停、`SimpleCNN` 测试集 `100%`）。
+- **扩展项（10 分）**：
+  - **X4 · 每个数据集一份配置（5 分）**：`configs/datasets/rps/` 独立存放 `dataset.yaml` 与 `exclude.yaml`（带 `schema_version: 1`），新增数据集 0 行代码改动。
+  - **X6 · 训练配置系统（5 分）**：`configs/train/default.yaml` 统一管理超参、输入尺寸与数据增强开关，读取即校验，支持 CLI 参数动态覆盖。
+- **对应文件**：`configs/`、`src/rps/common/{yaml_io,schema}.py`、`src/rps/models/`、`src/rps/train/`、`tests/unit/test_config_strict.py`、`tests/unit/test_models_and_io.py`。
+
+### 模块块 D：统一入口、模型包解耦与 FastAPI 网页服务（合计 25 分）
+- **基础模块（15 分）**：
+  - **M2 · 仓库骨架与分层（5 分）**：`pyproject.toml`、`uv.lock`、`.python-version`、`.gitignore` 根锚定忽略规则与 `rps` 统一命令行入口。
+  - **M6 · 模型包与评估（5 分）**：结构化 `bundle.pt` 封装、快照指纹强校验、测试集评估与三模型横向对比报告（`compare_test.{md,json}` 与混淆矩阵 PNG）。
+  - **M7 · 推理入口（5 分）**：单图与目录批量推理，逐张记录原通道模式 `RGBA` 与异常文件 `error`（不静默跳过），导出 `predictions.csv`。
+- **扩展项（10 分）**：
+  - **X2 · 训练、评估、推理解耦（5 分）**：抽离 `src/rps/model_io/`（`bundle.py` + `preprocess.py`），确保 `evaluate`/`infer`/`web` 不导入 `train`，全链路统一 `RGBA→RGB` 预处理。
+  - **X21 · 推理服务与动态交互网页（5 分）**：FastAPI 动态后端（`/health`、`/api/models`、`/api/metrics`、`/api/samples`、`/predict`、`/predict/compare`、`/predict/batch`）+ 原生 JS `fetch` 三页签交互工作台 + `TestClient` 测试。
+- **对应文件**：`src/rps/cli/`、`src/rps/model_io/`、`src/rps/evaluate/`、`src/rps/infer/`、`src/rps/web/`、`reports/rps/`、`tests/unit/test_{e2e_smoke,web_api}.py`。
+
+---
+
+## 三、模块与扩展项认领状态总览（待选）
+
+| 编号 | 名称 | 归属块 | 分值 | 当前状态 | 认领人 |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **M1** | 问题定义与架构设计 | A | 10 | 已完成 | 待认领 |
+| **M8** | 测试与质量门 | A | 5 | 已完成 | 待认领 |
+| **M9** | 团队协作 | A | 5 | 已建里程碑（待回填认领表） | 待认领 |
+| **X5** | 运行记录、日志与计时统一 | A | 5 | 已完成 | 待认领 |
+| **X22** | 架构测试 | A | 5 | 已完成 | 待认领 |
+| **M4** | 数据流水线 | B | 10 | 已完成 | 待认领 |
+| **X1** | 数据侧按职责分层 | B | 5 | 已完成 | 待认领 |
+| **X10** | 分组划分与近似重复 | B | 5 | 已完成 | 待认领 |
+| **X11** | 问题样本进产物 | B | 5 | 已完成 | 待认领 |
+| **M3** | 配置与校验 | C | 5 | 已完成 | 待认领 |
+| **M5** | 模型清单与训练 | C | 10 | 已完成 | 待认领 |
+| **X4** | 每个数据集一份配置 | C | 5 | 已完成 | 待认领 |
+| **X6** | 训练配置系统 | C | 5 | 已完成 | 待认领 |
+| **M2** | 仓库骨架与分层 | D | 5 | 已完成 | 待认领 |
+| **M6** | 模型包与评估 | D | 5 | 已完成 | 待认领 |
+| **M7** | 推理入口 | D | 5 | 已完成 | 待认领 |
+| **X2** | 训练、评估、推理解耦 | D | 5 | 已完成 | 待认领 |
+| **X21** | 推理服务与简单网页 | D | 5 | 已完成 | 待认领 |
 
 ---
 
