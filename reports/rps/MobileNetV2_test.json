@@ -1,0 +1,63 @@
+{
+  "dataset_name": "rps",
+  "model_name": "MobileNetV2",
+  "split": "test",
+  "sample_count": 360,
+  "bundle_path": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\train\\rps\\20261222-174702-MobileNetV2\\bundle.pt",
+  "bundle_size_mb": 8.719,
+  "snapshot_fingerprint": "19272658a901fb76ee23926a17e12deb136f4dbc2f5543e9158d35a8e92de109",
+  "git_commit": "uninitialized",
+  "best_val_metric": 0.99444,
+  "best_epoch": 1,
+  "total_params": 2227715,
+  "device": "cuda",
+  "avg_latency_ms": 13.5488,
+  "accuracy": 0.98333,
+  "macro_f1": 0.98332,
+  "class_names": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "per_class": [
+    {
+      "class_name": "paper",
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.97436,
+      "support": 120
+    },
+    {
+      "class_name": "rock",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    },
+    {
+      "class_name": "scissors",
+      "precision": 0.95238,
+      "recall": 1.0,
+      "f1": 0.97561,
+      "support": 120
+    }
+  ],
+  "confusion_matrix": [
+    [
+      114,
+      0,
+      6
+    ],
+    [
+      0,
+      120,
+      0
+    ],
+    [
+      0,
+      0,
+      120
+    ]
+  ],
+  "run_dir": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\evaluate\\rps\\20261222-175110-MobileNetV2-test"
+}

@@ -1,0 +1,63 @@
+{
+  "dataset_name": "rps",
+  "model_name": "ResNet18",
+  "split": "test",
+  "sample_count": 360,
+  "bundle_path": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\train\\rps\\20261222-174025-ResNet18\\bundle.pt",
+  "bundle_size_mb": 42.713,
+  "snapshot_fingerprint": "19272658a901fb76ee23926a17e12deb136f4dbc2f5543e9158d35a8e92de109",
+  "git_commit": "uninitialized",
+  "best_val_metric": 1.0,
+  "best_epoch": 12,
+  "total_params": 11178051,
+  "device": "cuda",
+  "avg_latency_ms": 4.5952,
+  "accuracy": 0.95278,
+  "macro_f1": 0.95254,
+  "class_names": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "per_class": [
+    {
+      "class_name": "paper",
+      "precision": 1.0,
+      "recall": 0.85833,
+      "f1": 0.92377,
+      "support": 120
+    },
+    {
+      "class_name": "rock",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    },
+    {
+      "class_name": "scissors",
+      "precision": 0.87591,
+      "recall": 1.0,
+      "f1": 0.93385,
+      "support": 120
+    }
+  ],
+  "confusion_matrix": [
+    [
+      103,
+      0,
+      17
+    ],
+    [
+      0,
+      120,
+      0
+    ],
+    [
+      0,
+      0,
+      120
+    ]
+  ],
+  "run_dir": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\evaluate\\rps\\20261222-175105-ResNet18-test"
+}

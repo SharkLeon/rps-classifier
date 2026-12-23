@@ -1,0 +1,63 @@
+{
+  "dataset_name": "rps",
+  "model_name": "SimpleCNN",
+  "split": "test",
+  "sample_count": 360,
+  "bundle_path": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\train\\rps\\20261222-171633-SimpleCNN\\bundle.pt",
+  "bundle_size_mb": 1.362,
+  "snapshot_fingerprint": "19272658a901fb76ee23926a17e12deb136f4dbc2f5543e9158d35a8e92de109",
+  "git_commit": "uninitialized",
+  "best_val_metric": 1.0,
+  "best_epoch": 8,
+  "total_params": 355907,
+  "device": "cuda",
+  "avg_latency_ms": 1.969,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "class_names": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "per_class": [
+    {
+      "class_name": "paper",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    },
+    {
+      "class_name": "rock",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    },
+    {
+      "class_name": "scissors",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    }
+  ],
+  "confusion_matrix": [
+    [
+      120,
+      0,
+      0
+    ],
+    [
+      0,
+      120,
+      0
+    ],
+    [
+      0,
+      0,
+      120
+    ]
+  ],
+  "run_dir": "C:\\Users\\15543\\Desktop\\超绝哈气小组项目\\runs\\evaluate\\rps\\20261222-175102-SimpleCNN-test"
+}
