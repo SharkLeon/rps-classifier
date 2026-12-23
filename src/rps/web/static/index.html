@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rps-classifier · 石头剪刀布实时推理工作台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">RPS</span>
+        <div>
+          <h1>石头剪刀布实时推理工作台</h1>
+          <p class="subtitle">FastAPI 动态前后端联动 · SimpleCNN / ResNet18 / MobileNetV2</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="healthPill" class="health-pill checking">
+          <span class="dot"></span>
+          <span id="healthText">正在连接后端…</span>
+        </div>
+        <a class="doc-link" href="/docs" target="_blank" rel="noopener">API 文档 /docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="predict" type="button">实时识别</button>
+      <button class="tab-btn" data-tab="metrics" type="button">模型对比与评估</button>
+      <button class="tab-btn" data-tab="status" type="button">服务健康与接口</button>
+    </nav>
+
+    <!-- Tab 1: 实时识别 -->
+    <section id="tab-predict" class="tab-panel active">
+      <div class="grid-two">
+        <!-- 左栏：输入与控制 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>输入图片与推理模式</h2>
+            <div class="mode-switch" role="group" aria-label="推理模式">
+              <button class="mode-btn active" data-mode="single" type="button">单图识别</button>
+              <button class="mode-btn" data-mode="compare" type="button">三模型对比</button>
+              <button class="mode-btn" data-mode="batch" type="button">批量识别</button>
+            </div>
+          </div>
+
+          <div class="control-row" id="modelSelectRow">
+            <label for="modelSelect">选择推理模型</label>
+            <select id="modelSelect"></select>
+          </div>
+
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <div id="dropPlaceholder" class="drop-placeholder">
+              <div class="drop-icon">↑</div>
+              <p class="drop-title">点击选择或拖拽图片到这里</p>
+              <p id="dropHint" class="drop-hint">支持 PNG / JPG / BMP / WEBP；RGBA 图像将自动按模型包契约转 RGB</p>
+            </div>
+            <div id="previewArea" class="preview-area hidden"></div>
+          </div>
+
+          <div class="btn-row">
+            <button id="runBtn" class="btn primary" type="button" disabled>开始实时推理</button>
+            <button id="cameraToggleBtn" class="btn secondary" type="button">打开摄像头</button>
+            <button id="clearBtn" class="btn ghost" type="button">清空</button>
+          </div>
+
+          <!-- 摄像头区域（按需展开） -->
+          <div id="cameraBox" class="camera-box hidden">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" hidden></canvas>
+            <div class="btn-row">
+              <button id="captureBtn" class="btn primary" type="button">拍照并立即识别</button>
+              <button id="cameraCloseBtn" class="btn secondary" type="button">关闭摄像头</button>
+            </div>
+            <p class="hint-text">提示：摄像头画面仅在本机浏览器抓帧后发送到当前本地 FastAPI 服务推理。</p>
+          </div>
+
+          <!-- 一键试用真实样图 -->
+          <div id="sampleSection" class="sample-section hidden">
+            <div class="sample-title">一键试用本地真实样图（来自 /api/samples）</div>
+            <div id="sampleList" class="sample-list"></div>
+          </div>
+        </div>
+
+        <!-- 右栏：实时推理结果 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>实时推理结果</h2>
+            <span id="resultStatus" class="status-tag">等待上传图片</span>
+          </div>
+          <div id="resultBody" class="result-body empty-state">
+            <p>上传图片、点击真实样图或使用摄像头拍照后，这里将实时展示后端模型推理结果。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 本次会话推理历史 -->
+      <div class="card section-gap">
+        <div class="card-header">
+          <h2>本次推理记录</h2>
+          <button id="clearHistoryBtn" class="btn ghost small" type="button">清空记录</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>模式</th>
+                <th>文件名</th>
+                <th>模型</th>
+                <th>预测结果</th>
+                <th>置信度</th>
+                <th>耗时</th>
+                <th>原图信息</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="8" class="muted center">暂无记录，先识别一张图片试试。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 模型对比与评估 -->
+    <section id="tab-metrics" class="tab-panel">
+      <div id="metricsKpis" class="kpi-row"></div>
+
+      <div class="card section-gap">
+        <div class="card-header">
+          <h2>测试集三模型横向对比（动态读取 /api/metrics）</h2>
+          <button id="refreshMetricsBtn" class="btn ghost small" type="button">刷新指标</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型</th>
+                <th>Accuracy</th>
+                <th>Macro-F1</th>
+                <th>参数量</th>
+                <th>模型包大小</th>
+                <th>单张平均耗时</th>
+                <th>最优轮次</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="metricsTableBody">
+              <tr><td colspan="8" class="muted center">正在从后端加载真实评估报告…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-two section-gap">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="cmTitle">混淆矩阵</h2>
+          </div>
+          <div id="cmContainer" class="cm-container empty-state">
+            <p>加载后点击上方模型行即可切换混淆矩阵。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 id="perClassTitle">逐类评估指标</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>类别</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>样本数</th>
+                </tr>
+              </thead>
+              <tbody id="perClassBody">
+                <tr><td colspan="5" class="muted center">暂无数据</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 服务健康与接口 -->
+    <section id="tab-status" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>启动模型包校验与健康状态（/health）</h2>
+          <button id="refreshHealthBtn" class="btn ghost small" type="button">刷新状态</button>
+        </div>
+        <div id="healthSummary" class="health-summary">正在获取…</div>
+        <div class="table-wrap section-gap-sm">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型</th>
+                <th>校验状态</th>
+                <th>参数量</th>
+                <th>包大小</th>
+                <th>最优 Val F1</th>
+                <th>数据快照指纹</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody id="bundleChecksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="card-header">
+          <h2>后端 REST API 接口清单</h2>
+          <a class="doc-link" href="/docs" target="_blank" rel="noopener">打开 Swagger UI</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th>路径</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="method get">GET</span></td><td><code>/health</code></td><td>服务健康检查，返回运行设备、已加载模型清单及启动核对结果</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/models</code></td><td>列出已加载的全部模型包及其元数据（输入尺寸、类别、指纹）</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/metrics</code></td><td>动态读取 <code>reports/rps/compare_test.json</code> 真实评估指标</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/metrics/cm/{model}</code></td><td>返回对应模型在测试集上的混淆矩阵 PNG 图</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/samples</code></td><td>列出本地可用的真实样图（若存在 <code>data/raw/rps/</code>）</td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/predict</code></td><td>上传单张图片并指定可选模型，实时返回预测类别、概率与耗时</td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/predict/compare</code></td><td>上传单张图片，同时用全部已加载模型实时推理并横向对比</td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/predict/batch</code></td><td>批量上传多张图片，坏图单独标错不中断整批</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    rps-classifier · 入口层 <code>rps.web</code> 仅调用 <code>rps.infer</code> 与 <code>rps.common</code>，无静态假数据
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
