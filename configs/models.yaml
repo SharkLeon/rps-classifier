@@ -1,0 +1,35 @@
+schema_version: 1
+
+models:
+  SimpleCNN:
+    enabled: true
+    module: "rps.models.zoo.simple_cnn"
+    builder: "build_simple_cnn"
+    in_channels: 3
+    default_image_size: 128
+    pretrained: false
+    use_imagenet_norm: false
+    recommended_lr: 0.001
+    description: "3层Conv2d+ReLU+MaxPool2d基础卷积网络（从零训练）"
+
+  ResNet18:
+    enabled: true
+    module: "rps.models.zoo.resnet18"
+    builder: "build_resnet18"
+    in_channels: 3
+    default_image_size: 224
+    pretrained: true
+    use_imagenet_norm: true
+    recommended_lr: 0.0003
+    description: "经典ResNet18迁移学习模型（ImageNet预训练）"
+
+  MobileNetV2:
+    enabled: true
+    module: "rps.models.zoo.mobilenet_v2"
+    builder: "build_mobilenet_v2"
+    in_channels: 3
+    default_image_size: 224
+    pretrained: true
+    use_imagenet_norm: true
+    recommended_lr: 0.0003
+    description: "轻量级MobileNetV2迁移学习模型（ImageNet预训练）"

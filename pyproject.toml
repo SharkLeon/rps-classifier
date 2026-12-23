@@ -1,0 +1,66 @@
+[project]
+name = "rps-classifier"
+version = "0.1.0"
+description = "石头剪刀布（Rock-Paper-Scissors）图像分类工程化实训项目"
+readme = "README.md"
+authors = [
+    { name = "刘槟志" },
+    { name = "朱博文" },
+    { name = "黄家浩" },
+    { name = "李卓奇" },
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pillow>=11.0.0",
+    "python-multipart>=0.0.12",
+    "pyyaml>=6.0.2",
+    "scikit-learn>=1.5.0",
+    "uvicorn>=0.32.0",
+    # 深度学习栈：torch 与 torchvision 版本必须成对，且统一来自 CUDA 12.6 索引
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+
+# PyTorch 官方 CUDA 12.6 索引，适配本机 NVIDIA GeForce RTX 4070 Laptop GPU。
+# explicit = true：仅对下面 [tool.uv.sources] 点名的包生效，避免影响其他依赖解析。
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "rps"
+
+[project.scripts]
+rps = "rps.cli:main"
+rps-gate = "rps.quality_gate:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

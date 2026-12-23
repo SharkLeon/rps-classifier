@@ -1,0 +1,55 @@
+schema_version: 1
+dataset_name: "rps"
+raw_dir: "data/raw/rps"
+processed_dir: "data/processed/rps"
+
+# 类别顺序即 label 编号（0: paper, 1: rock, 2: scissors）
+class_names:
+  - "paper"
+  - "rock"
+  - "scissors"
+
+# 模型统一输入通道数；原始 RGBA 图像会在预处理/读图阶段显式转换为 RGB
+expected_channels: 3
+allowed_raw_modes:
+  - "RGBA"
+  - "RGB"
+
+layout:
+  # 可选值：class_dir（按子目录分类）/ manifest_csv（按清单 CSV）/ filename_prefix（按文件名前缀）
+  type: "class_dir"
+  manifest_file: "manifest.csv"
+  extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".bmp"
+    - ".webp"
+  # 实测存在 rock07-k03-000.png，必须从右侧切分一次提取手模前缀
+  group_delimiter: "-"
+  group_rsplit_count: 1
+
+checks:
+  enabled:
+    - "readability"
+    - "known_label"
+    - "channel_mode"
+    - "duplicates"
+    - "class_balance"
+    - "image_size"
+  params:
+    min_width: 16
+    min_height: 16
+    max_imbalance_ratio: 2.0
+    expected_modes:
+      - "RGBA"
+      - "RGB"
+
+split:
+  # 可选值：group_prefix（X10 按手模前缀整组划分）/ stratified / random
+  strategy: "group_prefix"
+  seed: 42
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15

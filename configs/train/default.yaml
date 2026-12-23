@@ -1,0 +1,29 @@
+schema_version: 1
+dataset_name: "rps"
+model_name: "SimpleCNN"
+
+# 输入尺寸与学习率留 null 时，自动采用对应模型在 models.yaml 中的默认推荐值；
+# 填写具体数字则以本训练配置为准（X6：输入尺寸不再强绑在模型清单上）
+image_size: null
+batch_size: 32
+epochs: 12
+lr: null
+weight_decay: 0.0001
+patience: 4
+seed: 42
+num_workers: 0
+device: "auto"
+
+# X6 第二档：数据增强由配置组装；enabled 为 false 时不会加入变换链
+augmentations:
+  random_horizontal_flip:
+    enabled: true
+    p: 0.5
+  random_rotation:
+    enabled: true
+    degrees: 15.0
+  color_jitter:
+    enabled: true
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.15

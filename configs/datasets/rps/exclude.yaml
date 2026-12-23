@@ -1,0 +1,6 @@
+schema_version: 1
+# 人工审核确认需要剔除的样本清单（默认空清单；禁止直接删除原始图片文件）
+# 每条格式：
+#   - path: "paper/bad_sample.png"
+#     reason: "图片损坏无法解码"
+items: []

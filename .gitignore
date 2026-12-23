@@ -1,0 +1,34 @@
+# Python 生成文件
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 虚拟环境与 uv 缓存
+.venv/
+.uv-cache/
+
+# 原始数据、处理产物、运行目录与模型权重（开头 / 确保只匹配仓库根目录，不误忽略 src/rps/data/）
+/data/
+/runs/
+/logs/
+/artifacts/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# 本地临时文件、IDE 与密钥
+/scratch/
+.idea/
+.vscode/
+.env
+*.env
+.DS_Store
+Thumbs.db
+~$*
